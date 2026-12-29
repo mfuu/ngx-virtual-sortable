@@ -2,7 +2,19 @@
     <meta charset="utf-8">
     <title>Docs</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>*,:before,:after{box-sizing:border-box}body{margin:0;width:100%;min-width:320px;min-height:100vh;line-height:24px;font-family:Inter,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-size:16px;font-weight:400;color:#3c3c43;background-color:#fff;font-synthesis:style;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style><link rel="stylesheet" href="styles.fad02544d6b46daf.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.fad02544d6b46daf.css"></noscript></head>
-  <body app-root=""><script src="runtime.3bcdd7f3518b2245.js" type="module"></script><script src="polyfills.fae6524e9e5df075.js" type="module"></script><script src="main.be7031b6963de056.js" type="module"></script>
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('ngx-virtual-sortable-theme');
+          var dark = storedTheme
+            ? storedTheme === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
+  <style>:root{--docs-bg:#ffffff;--docs-bg-subtle:#f6f6f7;--docs-text:rgba(60, 60, 67);--docs-text-muted:rgba(60, 60, 67, .78);--docs-border:#e2e2e3;--docs-accent:#3451b2;--docs-code-bg:rgba(142, 150, 170, .14);--docs-code-text:#3451b2;--docs-overlay:rgba(0, 0, 0, .6);--docs-list-border:#f0f0f0;--docs-list-item-border:#57bbb459;--docs-drop-border:#1984ff;--docs-loading:#000000;--docs-loading-track:rgba(0, 0, 0, .2);color-scheme:light}*,:before,:after{box-sizing:border-box}body{margin:0;width:100%;min-width:320px;min-height:100vh;line-height:24px;font-family:Inter,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-size:16px;font-weight:400;color:var(--docs-text);background-color:var(--docs-bg);font-synthesis:style;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:color .25s,background-color .25s}</style><link rel="stylesheet" href="styles.f39d4190d90108a8.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.f39d4190d90108a8.css"></noscript></head>
+  <body app-root=""><script src="runtime.6f5477d65fb96b68.js" type="module"></script><script src="polyfills.fae6524e9e5df075.js" type="module"></script><script src="main.eb96c2d575d38611.js" type="module"></script>
 
 </body></html>
