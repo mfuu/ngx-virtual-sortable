@@ -7,6 +7,7 @@ import { DemoHorizontalComponent } from './components/horizontal.component';
 import { DemoTableComponent } from './components/table.component';
 import { DemoScrollToComponent } from './components/scrollto.component';
 import { DemoInfinityComponent } from './components/infinity.component';
+import { DemoChatroomComponent } from './components/chatroom.component';
 
 const routes: Routes = [
   {
@@ -41,6 +42,10 @@ const routes: Routes = [
       {
         path: 'table',
         component: DemoTableComponent,
+      },
+      {
+        path: 'chatroom',
+        component: DemoChatroomComponent,
       },
     ],
   },

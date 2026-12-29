@@ -1,6 +1,6 @@
 # Start
 
-## Installation
+## Install
 
 ```sh [npm]
 $ npm i ngx-virtual-sortable

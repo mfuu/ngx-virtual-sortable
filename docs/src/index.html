@@ -4,6 +4,18 @@
     <meta charset="utf-8" />
     <title>Docs</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('ngx-virtual-sortable-theme');
+          var dark = storedTheme
+            ? storedTheme === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body app-root></body>
 </html>

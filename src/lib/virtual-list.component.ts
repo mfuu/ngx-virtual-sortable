@@ -22,14 +22,13 @@ import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import Sortable, { type Group, type ScrollSpeed, type SortableEvent } from 'sortable-dnd';
 import {
   CoreService,
-  debounce,
   getDataKey,
-  isEqual,
   SortableAttrs,
   VirtualAttrs,
   type CoreOptions,
   type DragEvent as CoreDragEvent,
   type DropEvent as CoreDropEvent,
+  type KeyPath,
   type Range,
   type ScrollEvent,
 } from './core';
@@ -71,7 +70,7 @@ export interface DropEvent<T> {
       *ngFor="let render of renderList; trackBy: trackByFn"
       [virtualItem]="render"
       [itemKey]="render.key"
-      [dragging]="dragging"
+      [isDragging]="render.key === dragging"
       [isHorizontal]="isHorizontal"
       (sizeChange)="onSizeChange($event)"
     >
@@ -108,6 +107,8 @@ export interface DropEvent<T> {
   encapsulation: ViewEncapsulation.None,
 })
 export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, ControlValueAccessor {
+  @Input() dataKey: KeyPath<T> | ((item: T) => KeyValueType) = () => undefined;
+
   @Input() size: number;
   @Input() keeps: number = 30;
   @Input() buffer: number;
@@ -122,18 +123,17 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
   @Input() delay: number;
   @Input() group: string | Group;
   @Input() handle: string | ((event: Event & (TouchEvent | MouseEvent)) => boolean);
-  @Input() dataKey: string | ((item: T) => KeyValueType);
   @Input() sortable: boolean = true;
-  @Input() lockAxis: 'x' | 'y' | '' = '';
+  @Input() lockAxis: 'x' | 'y';
   @Input() disabled: boolean = false;
   @Input() draggable: string = '[role="item"]';
   @Input() animation: number = 150;
   @Input() autoScroll: boolean = true;
   @Input() scrollSpeed: ScrollSpeed = { x: 10, y: 10 };
-  @Input() ghostClass: string = '';
+  @Input() ghostClass: string;
   @Input() ghostStyle: Partial<CSSStyleDeclaration> = {};
-  @Input() chosenClass: string = '';
-  @Input() placeholderClass: string = '';
+  @Input() chosenClass: string;
+  @Input() placeholderClass: string;
   @Input() appendToBody: boolean = false;
   @Input() scrollThreshold: number = 55;
   @Input() delayOnTouchOnly: boolean = false;
@@ -317,23 +317,23 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
       return;
     }
 
-    let range = { ...this.range };
+    let start = this.range.start;
     if (
       oldListLength > this.keeps &&
       newListLength > oldListLength &&
-      range.end === oldListLength - 1 &&
+      this.range.end === oldListLength - 1 &&
       this.core?.virtual.isReachedBottom()
     ) {
-      range.start++;
+      start++;
     }
 
-    this.core?.virtual.updateRange(range);
+    this.core?.virtual.updateRange(start);
   }
 
   // ========================================== virtual sortable ==========================================
   public core: CoreService<KeyValueType>;
 
-  public dragging: KeyValueType = '';
+  public dragging?: KeyValueType;
 
   private installVirtualSortable() {
     const coreAttributes = [...VirtualAttrs, ...SortableAttrs].reduce((res, key) => {
@@ -343,7 +343,7 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
 
     this.core = new CoreService<KeyValueType>(this.el.nativeElement, {
       ...coreAttributes,
-      wrapper: this.el.nativeElement,
+      wrapper: this.wrapper || this.el.nativeElement,
       scroller: this.scroller,
       uniqueKeys: this.uniqueKeys,
       onDrag: (event) => this.handleDrag(event),
@@ -353,23 +353,15 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
     });
   }
 
-  private handleToTop = debounce(() => {
-    this.listLengthWhenTopLoading = this.modelValue.length;
-    this.onTop.emit();
-  }, 50);
-
-  private handleToBottom = debounce(() => {
-    this.onBottom.emit();
-  }, 50);
-
   private handleScroll(event: ScrollEvent) {
     this.onScroll.emit(event);
 
     this.listLengthWhenTopLoading = 0;
-    if (event.top) {
-      this.handleToTop();
+    if (!!this.modelValue.length && event.top) {
+      this.listLengthWhenTopLoading = this.modelValue.length;
+      this.onTop.emit();
     } else if (event.bottom) {
-      this.handleToBottom();
+      this.onBottom.emit();
     }
   }
 
@@ -383,7 +375,7 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
   }
 
   public onSizeChange({ key, size }: { key: KeyValueType; size: number }) {
-    if (isEqual(key, this.dragging) || !this.core) {
+    if (!this.core || key === this.dragging) {
       return;
     }
 
@@ -391,7 +383,7 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
     this.core.virtual.updateItemSize(key, size);
 
     if (sizes === this.keeps - 1 && this.modelValue.length > this.keeps) {
-      this.core.virtual.updateRange(this.range);
+      this.core.virtual.updateRange(this.range.start);
     }
   }
 
@@ -406,6 +398,8 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
   }
 
   private handleDrop(event: CoreDropEvent<KeyValueType>) {
+    this.dragging = undefined;
+
     const item = Sortable.store.draggingItem;
     const { oldIndex, newIndex } = event;
 
@@ -420,8 +414,6 @@ export class VirtualListComponent<T> implements OnInit, OnDestroy, OnChanges, Co
       newList.splice(oldIndex, 1);
       newList.splice(newIndex, 0, item);
     }
-
-    this.dragging = '';
 
     if (event.changed) {
       this.modelValue = newList;

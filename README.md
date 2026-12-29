@@ -89,90 +89,55 @@ export class AppComponent {
 
 ### Required Props
 
-| **Prop**               | **Type**                  | **Description**                             |
-| ---------------------- | ------------------------- | ------------------------------------------- |
-| `dataKey` / `Function` | `String`                  | The unique identifier of each piece of data |
-| `scroller`             | `HTMLElement \| Document` | Virtual list scrolling element              |
+| **Prop**   | **Type**                  | **Description**                             |
+| ---------- | ------------------------- | ------------------------------------------- |
+| `ngModel`  | `Array`                   | The data that needs to be rendered          |
+| `dataKey`  | `String \| Function`      | The unique identifier of each piece of data |
+| `scroller` | `HTMLElement \| Document` | The scroll element of the virtual list      |
 
 ### Optional Props
 
-**Commonly used**
-
-| **Prop**       | **Type**                 | **Default** | **Description**                                                                 |
-| -------------- | ------------------------ | ----------- | ------------------------------------------------------------------------------- |
-| `keeps`        | `Number`                 | `30`        | The number of lines rendered by the virtual scroll                              |
-| `size`         | `Number`                 | `-`         | The estimated height of each piece of data, it will be automatically calculated |
-| `handle`       | `Function/String`        | `-`         | Drag handle selector within list items                                          |
-| `group`        | `Object/String`          | `-`         | Drag between groups with the same group name                                    |
-| `direction`    | `vertical \| horizontal` |             | scroll direction                                                                |
-| `lockAxis`     | `x \| y`                 | `-`         | Axis on which dragging will be locked                                           |
-| `tableMode`    | `Boolean`                | `false`     | Using Virtual Lists in Tabular Mode                                             |
-| `keepOffset`   | `Boolean`                | `false`     | When scrolling up to load data, keep the same offset as the previous scroll     |
-| `debounceTime` | `Number`                 | `0`         | debounce time on scroll                                                         |
-| `throttleTime` | `Number`                 | `0`         | throttle time on scroll                                                         |
-
-**Uncommonly used**
-
-| **Prop**             | **Type**      | **Default**             | **Description**                                              |
-| -------------------- | ------------- | ----------------------- | ------------------------------------------------------------ |
-| `wrapper`            | `HTMLElement` | `-`                     | Virtual list wrapper                                         |
-| `buffer`             | `Number`      | `Math.round(keeps / 3)` | Buffer size to detect range change                           |
-| `sortable`           | `Boolean`     | `true`                  | Allow Sorting by Dragging                                    |
-| `draggable`          | `String`      | `[role="item"]`         | Specifies which items inside the element should be draggable |
-| `disabled`           | `Boolean`     | `false`                 | Disables the sortable if set to true                         |
-| `animation`          | `Number`      | `150`                   | Animation speed moving items when sorting                    |
-| `autoScroll`         | `Boolean`     | `true`                  | Automatic scrolling when moving to the edge of the container |
-| `scrollSpeed`        | `Object`      | `{ x: 10, y: 10}`       | Vertical&Horizontal scrolling speed (px)                     |
-| `scrollThreshold`    | `Number`      | `55`                    | Threshold to trigger autoscroll                              |
-| `delay`              | `Number`      | `0`                     | Time in milliseconds to define when the sorting should start |
-| `delayOnTouchOnly`   | `Boolean`     | `false`                 | Only delay on press if user is using touch                   |
-| `appendToBody`       | `Boolean`     | `false`                 | Appends the ghost element into the document's body           |
-| `dropOnAnimationEnd` | `Boolean`     | `true`                  | Whether to trigger the drop event when the animation ends    |
-| `ghostClass`         | `String`      | `''`                    | The class of the mask element when dragging                  |
-| `ghostStyle`         | `Object`      | `{}`                    | The style of the mask element when dragging                  |
-| `chosenClass`        | `String`      | `''`                    | The class of the selected element when dragging              |
-| `placeholderClass`   | `String`      | `''`                    | Class name for the drop placeholder                          |
+| **Prop**             | **Type**                  | **Default**             | **Description**                                                           |
+| -------------------- | ------------------------- | ----------------------- | ------------------------------------------------------------------------- |
+| `wrapper`            | `HTMLElement`             | `-`                     | Virtual list wrapper                                                      |
+| `draggable`          | `String`                  | `[role="item"]`         | Specifies which items inside the element should be draggable              |
+| `size`               | `Number`                  | -                       | The estimated height of each piece of data                                |
+| `keeps`              | `Number`                  | `30`                    | The number of items rendered by the virtual scroll                        |
+| `buffer`             | `Number`                  | `Math.round(keeps / 3)` | Buffer size to detect range change                                        |
+| `handle`             | `String \| Function`      | -                       | Drag handle selector or predicate within list items                       |
+| `group`              | `String \| Object`        | -                       | Drag between groups with the same group name                              |
+| `scroller`           | `Document \| HTMLElement` | -                       | The scroll element of the virtual list                                    |
+| `direction`          | `vertical \| horizontal`  | `vertical`              | Virtual list scroll direction                                             |
+| `tableMode`          | `Boolean`                 | `false`                 | Display with table, tbody and tr element                                  |
+| `keepOffset`         | `Boolean`                 | `false`                 | Keep the current visual position stable after the new items are prepended |
+| `lockAxis`           | `x \| y`                  | -                       | Axis on which dragging will be locked                                     |
+| `sortable`           | `Boolean`                 | `true`                  | Whether the current list can be sorted by dragging                        |
+| `disabled`           | `Boolean`                 | `false`                 | Disables the sortable if set to true                                      |
+| `debounceTime`       | `Number`                  | -                       | Scroll debounce time                                                      |
+| `throttleTime`       | `Number`                  | -                       | Scroll throttle time                                                      |
+| `animation`          | `Number`                  | `150`                   | Drag-and-drop's animation delay                                           |
+| `autoScroll`         | `Boolean`                 | `true`                  | Automatic scrolling when moving to the edge of the container              |
+| `scrollSpeed`        | `Object`                  | `{ x: 10, y: 10 }`      | Vertical&Horizontal scrolling speed (px)                                  |
+| `scrollThreshold`    | `Number`                  | `55`                    | Threshold to trigger autoscroll                                           |
+| `delay`              | `Number`                  | -                       | Time in milliseconds to define when the sorting should start              |
+| `delayOnTouchOnly`   | `Boolean`                 | `false`                 | Only delay on press if user is using touch                                |
+| `appendToBody`       | `Boolean`                 | `false`                 | Appends the ghost element into the document's body                        |
+| `dropOnAnimationEnd` | `Boolean`                 | `true`                  | Drop item on animation end                                                |
+| `ghostStyle`         | `Object`                  | `{}`                    | The style of the mask element when dragging                               |
+| `ghostClass`         | `String`                  | -                       | The class name of the mask element when dragging                          |
+| `chosenClass`        | `String`                  | -                       | The class name of the chosen item                                         |
+| `placeholderClass`   | `String`                  | -                       | The class name of the drop placeholder                                    |
 
 ## Public Methods
 
-| **Method**                      | **Description**                                            |
-| ------------------------------- | ---------------------------------------------------------- |
-| `getSize(key)`                  | Get the size of the current item by unique key value       |
-| `getOffset()`                   | Get the current scroll height                              |
-| `getClientSize()`               | Get wrapper element client viewport size (width or height) |
-| `getScrollSize()`               | Get all scroll size (scrollHeight or scrollWidth)          |
-| `scrollToTop()`                 | Scroll to top of list                                      |
-| `scrollToBottom()`              | Scroll to bottom of list                                   |
-| `scrollToKey(key)`              | Scroll to the specified data-key position                  |
-| `scrollToIndex(index, align)`   | Scroll to the specified index position                     |
-| `scrollToOffset(offset, align)` | Scroll to the specified offset                             |
-
-**Usage**
-
-```ts
-import { Component, ViewChild } from '@angular/core';
-import { VirtualListComponent } from 'ngx-virtual-sortable';
-
-@Component({
-  selector: 'virutal-list',
-  template: `
-    <div #scroller>
-      <virtual-list
-        #virtualList
-        ...
-      >
-        ...
-      </virtual-list>
-    </div>
-    <button (click)="scrollToBottom()">scroll to bottom</button>
-  `,
-  styles: [],
-})
-export class ListComponent {
-  @ViewChild('virtualList') virtualList: VirtualListComponent;
-
-  scrollToBottom() {
-    this.virtualList.scrollToBottom();
-  }
-}
-```
+| **Method**                    | **Description**                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `getSize(key)`                | Get the size of the current item by unique key value                              |
+| `getOffset()`                 | Get the current scroll offset                                                     |
+| `getClientSize()`             | Get the scrollable element client viewport size (`offsetWidth` or `offsetHeight`) |
+| `getScrollSize()`             | Get all scroll size (`scrollHeight` or `scrollWidth`)                             |
+| `scrollToTop()`               | Scroll to the top of the list                                                     |
+| `scrollToBottom()`            | Scroll to the bottom of the list                                                  |
+| `scrollToKey(key, align)`     | Scroll to the specified `dataKey` position                                        |
+| `scrollToIndex(index, align)` | Scroll to the specified `index` position                                          |
+| `scrollToOffset(offset)`      | Scroll to the specified offset                                                    |

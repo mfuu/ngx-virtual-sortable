@@ -1,3 +1,39 @@
+:root {
+  --docs-bg: #ffffff;
+  --docs-bg-subtle: #f6f6f7;
+  --docs-text: rgba(60, 60, 67);
+  --docs-text-muted: rgba(60, 60, 67, 0.78);
+  --docs-border: #e2e2e3;
+  --docs-accent: #3451b2;
+  --docs-code-bg: rgba(142, 150, 170, 0.14);
+  --docs-code-text: #3451b2;
+  --docs-overlay: rgba(0, 0, 0, 0.6);
+  --docs-list-border: rgb(240, 240, 240);
+  --docs-list-item-border: #57bbb459;
+  --docs-drop-border: #1984ff;
+  --docs-loading: #000000;
+  --docs-loading-track: rgba(0, 0, 0, 0.2);
+  color-scheme: light;
+}
+
+html.dark {
+  --docs-bg: #1b1b1f;
+  --docs-bg-subtle: #252529;
+  --docs-text: #e6e6e9;
+  --docs-text-muted: #a1a1aa;
+  --docs-border: #3a3a41;
+  --docs-accent: #8ab4f8;
+  --docs-code-bg: rgba(255, 255, 255, 0.1);
+  --docs-code-text: #9db4ff;
+  --docs-overlay: rgba(0, 0, 0, 0.72);
+  --docs-list-border: #3a3a41;
+  --docs-list-item-border: #3f6f6d;
+  --docs-drop-border: #4ea1ff;
+  --docs-loading: #e6e6e9;
+  --docs-loading-track: rgba(230, 230, 233, 0.24);
+  color-scheme: dark;
+}
+
 *,
 :before,
 :after {
@@ -15,8 +51,7 @@ h4,
 h5,
 h6,
 hr,
-p,
-pre {
+p {
   margin: 0;
 }
 
@@ -51,17 +86,18 @@ body {
     'Segoe UI Symbol', 'Noto Color Emoji';
   font-size: 16px;
   font-weight: 400;
-  color: rgba(60, 60, 67);
-  background-color: #ffffff;
+  color: var(--docs-text);
+  background-color: var(--docs-bg);
   font-synthesis: style;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: color 0.25s, background-color 0.25s;
 }
 
 h2 {
   margin: 48px 0 16px;
-  border-top: 1px solid #e2e2e3;
+  border-top: 1px solid var(--docs-border);
   padding-top: 24px;
   letter-spacing: -0.02em;
   line-height: 32px;
@@ -96,8 +132,8 @@ table {
 }
 
 tr {
-  background-color: #ffffff;
-  border-top: 1px solid #e2e2e3;
+  background-color: var(--docs-bg);
+  border-top: 1px solid var(--docs-border);
   transition: background-color 0.5s;
 }
 
@@ -105,25 +141,25 @@ th {
   text-align: left;
   font-size: 14px;
   font-weight: 600;
-  color: rgba(60, 60, 67, 0.78);
-  background-color: #f6f6f7;
+  color: var(--docs-text-muted);
+  background-color: var(--docs-bg-subtle);
 }
 
 th,
 td {
-  border: 1px solid #e2e2e3;
+  border: 1px solid var(--docs-border);
   padding: 8px 16px;
 }
 
 :not(pre, h1, h2, h3, h4, h5, h6) > code {
   font-size: 0.875em;
-  color: #3451b2;
+  color: var(--docs-code-text);
 }
 
 :not(pre) > code {
   border-radius: 4px;
   padding: 3px 6px;
-  background-color: rgba(142, 150, 170, 0.14);
+  background-color: var(--docs-code-bg);
   transition: color 0.25s, background-color 0.5s;
 }
 

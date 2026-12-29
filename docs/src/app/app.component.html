@@ -15,6 +15,12 @@
       </span>
     </div>
     <div class="divider"></div>
+    <button
+      type="button"
+      class="icon theme-toggle cursor-pointer"
+      [ngClass]="{ 'is-dark': theme === 'dark' }"
+      (click)="toggleTheme()"
+    ></button>
     <a class="icon social-github cursor-pointer" [href]="githubLink" target="_blank"></a>
   </div>
 </header>

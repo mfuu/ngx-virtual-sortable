@@ -21,6 +21,7 @@ import { getPageData } from '../../../shared/utils';
               <span class="index">{{ item.index }}</span>
               <span class="handle">☰</span>
             </div>
+            <p>{{ item.desc }}</p>
           </div>
         </ng-template>
       </div>

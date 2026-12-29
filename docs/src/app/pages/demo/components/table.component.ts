@@ -18,6 +18,7 @@ import { getPageData } from '../../../shared/utils';
         [scroller]="tableScroller"
         dataKey="id"
         handle=".handle"
+        chosenClass="chosen"
         class="list-wrapper"
         [tableMode]="true"
         [(ngModel)]="list"

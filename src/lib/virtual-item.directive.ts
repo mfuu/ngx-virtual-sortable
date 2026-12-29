@@ -9,14 +9,13 @@ import {
   EmbeddedViewRef,
   ViewContainerRef,
 } from '@angular/core';
-import { isEqual } from './core';
 
 @Directive({
   selector: '[virtualItem]',
 })
 export class VirtualItem<T> {
   @Input() itemKey: any;
-  @Input() dragging: any;
+  @Input() isDragging: boolean;
   @Input() isHorizontal: boolean;
 
   @Output() sizeChange: EventEmitter<{ key: string | number; size: number }> = new EventEmitter();
@@ -24,7 +23,7 @@ export class VirtualItem<T> {
   private _context: T;
   private _element: HTMLElement;
   private _viewRef: EmbeddedViewRef<any>;
-  private _sizeObserver: ResizeObserver;
+  private _sizeObserver?: ResizeObserver;
 
   constructor(
     protected readonly render2: Renderer2,
@@ -51,28 +50,29 @@ export class VirtualItem<T> {
     this.render2.setAttribute(this._element, 'data-key', this.itemKey);
     this.updateElementStyle();
 
-    this._sizeObserver = new ResizeObserver(() => {
-      const sizeKey = this.isHorizontal ? 'offsetWidth' : 'offsetHeight';
-      const size = this._element[sizeKey];
-      this.sizeChange.emit({ key: this.itemKey, size });
-    });
+    if (typeof ResizeObserver !== 'undefined') {
+      this._sizeObserver = new ResizeObserver(() => {
+        const sizeKey = this.isHorizontal ? 'offsetWidth' : 'offsetHeight';
+        const size = this._element[sizeKey];
+        this.sizeChange.emit({ key: this.itemKey, size });
+      });
 
-    this._sizeObserver.observe(this._element);
+      this._sizeObserver.observe(this._element);
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['dragging'] && this._element) {
+    if (changes['isDragging'] && this._element) {
       this.updateElementStyle();
     }
   }
 
   ngOnDestroy(): void {
-    this._sizeObserver.disconnect();
+    this._sizeObserver?.disconnect();
     this._sizeObserver = null;
   }
 
   private updateElementStyle() {
-    const isDragging = isEqual(this.itemKey, this.dragging);
-    this.render2.setStyle(this._element, 'display', isDragging ? 'none' : '');
+    this.render2.setStyle(this._element, 'display', this.isDragging ? 'none' : undefined);
   }
 }

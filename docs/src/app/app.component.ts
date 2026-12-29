@@ -21,18 +21,18 @@ export class AppComponent {
       },
       {
         label: 'Props',
-        value: 'prop',
-        router: ['guide/prop'],
+        value: 'props',
+        router: ['guide/props'],
       },
       {
         label: 'Emits',
-        value: 'emit',
-        router: ['guide/emit'],
+        value: 'emits',
+        router: ['guide/emits'],
       },
       {
         label: 'Methods',
-        value: 'method',
-        router: ['guide/method'],
+        value: 'methods',
+        router: ['guide/methods'],
       },
     ],
     demo: [
@@ -62,9 +62,14 @@ export class AppComponent {
         router: ['demo/infinity'],
       },
       {
-        label: 'TableMode',
+        label: 'Table',
         value: 'table',
         router: ['demo/table'],
+      },
+      {
+        label: 'Chatroom',
+        value: 'chatroom',
+        router: ['demo/chatroom'],
       },
     ],
   };
@@ -72,6 +77,7 @@ export class AppComponent {
   constructor(private router: Router) {}
 
   ngOnInit() {
+    this.initTheme();
     this.addClickEventListener();
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -101,6 +107,42 @@ export class AppComponent {
   public changeAsideVisibleHidden(event: MouseEvent) {
     event.stopPropagation();
     this.asideVisible = false;
+  }
+
+  public theme = 'light';
+  private readonly themeStorageKey = 'ngx-virtual-sortable-theme';
+
+  public toggleTheme() {
+    this.theme = this.theme === 'light' ? 'dark' : 'light';
+    this.applyTheme();
+
+    try {
+      localStorage.setItem(this.themeStorageKey, this.theme);
+    } catch {}
+  }
+
+  private initTheme() {
+    let storedTheme: string | null = null;
+
+    try {
+      storedTheme = localStorage.getItem(this.themeStorageKey);
+    } catch {}
+
+    if (storedTheme) {
+      this.theme = storedTheme;
+    } else {
+      this.theme =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+    }
+
+    this.applyTheme();
+  }
+
+  private applyTheme() {
+    document.documentElement.classList.toggle('dark', this.theme === 'dark');
   }
 
   private addClickEventListener() {

@@ -2,19 +2,14 @@
   min-height: 500px;
   max-height: 75vh;
   overflow: hidden auto;
-  border: 1px solid rgb(240, 240, 240);
+  border: 1px solid var(--docs-list-border);
   border-radius: 4px;
 }
 
 .list.horizontal {
   display: flex;
-  align-items: center;
-  width: 100%;
+  padding: 5px;
   overflow: auto hidden;
-}
-
-.list-wrapper {
-  overflow: hidden;
 }
 
 .list-item {
@@ -25,21 +20,19 @@
 }
 
 .horizontal .list-item {
-  min-width: 100px;
-  height: 100px;
-  border: 1px solid #57bbb459;
+  border: 1px solid var(--docs-list-item-border);
 }
 
 .horizontal .list-wrapper {
   display: flex;
 }
 
-.list-item:not(:last-child) {
-  border-bottom-color: #57bbb459;
+.list-item {
+  border-color: var(--docs-list-item-border);
 }
 
 .list-item.chosen {
-  border-color: #1984ff !important;
+  border-color: var(--docs-drop-border) !important;
 }
 
 .handle {
@@ -66,10 +59,10 @@
   position: relative;
   width: 30px;
   height: 30px;
-  border: 2px solid #000;
-  border-top-color: rgba(0, 0, 0, 0.2);
-  border-right-color: rgba(0, 0, 0, 0.2);
-  border-bottom-color: rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--docs-loading);
+  border-top-color: var(--docs-loading-track);
+  border-right-color: var(--docs-loading-track);
+  border-bottom-color: var(--docs-loading-track);
   border-radius: 100%;
 
   animation: circle infinite 0.75s linear;
@@ -81,5 +74,155 @@
   }
   100% {
     transform: rotate(360deg);
+  }
+}
+
+.chat {
+  max-width: 720px;
+  border: 1px solid var(--docs-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--docs-bg);
+
+  .chat-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--docs-border);
+    background: var(--docs-bg-subtle);
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--docs-text-muted);
+    }
+  }
+
+  .status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--docs-accent);
+    background: var(--docs-code-bg);
+  }
+
+  .chat-list {
+    height: 520px;
+    overflow: hidden auto;
+    background: var(--docs-bg);
+  }
+
+  .chat-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 8px 20px;
+
+    &.mine {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    color: var(--docs-text);
+    background: var(--docs-code-bg);
+  }
+
+  .mine .avatar {
+    color: var(--docs-bg);
+    background: var(--docs-accent);
+  }
+
+  .bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border: 1px solid var(--docs-border);
+    border-radius: 14px;
+    background: var(--docs-bg-subtle);
+
+    p {
+      margin: 4px 0 0;
+      line-height: 20px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .mine .bubble {
+    color: var(--docs-bg);
+    border-color: transparent;
+    background: var(--docs-accent);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--docs-text-muted);
+  }
+
+  .mine .meta {
+    color: var(--docs-bg);
+  }
+
+  .history-hint {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 20px;
+    border-top: 1px solid var(--docs-border);
+    font-size: 12px;
+    text-align: center;
+    color: var(--docs-text-muted);
+    background: var(--docs-bg);
+  }
+
+  .composer {
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--docs-border);
+    background: var(--docs-bg-subtle);
+  }
+
+  .composer input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--docs-border);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    color: var(--docs-text);
+    background: var(--docs-bg);
+  }
+
+  .composer button {
+    height: 38px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--docs-bg);
+    background: var(--docs-accent);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 }
